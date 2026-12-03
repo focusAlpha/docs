@@ -27,7 +27,7 @@
 - Document only customer-facing, API-key-authenticated endpoints
 - Never document or mention: internal or administrative endpoints or headers of any kind, dashboard-session endpoints, environment variables, feature flags, deployment infrastructure, or backend source file paths
 - No dollar pricing in docs — link to https://app.focusalpha.ai/settings instead
-- Never include real API keys, customer IDs, or emails other than support@focusalpha.ai
+- Never include real API keys, customer IDs, or emails other than jennifer@focusalpha.ai
 
 ## Agent-friendliness (keep these in sync on every page change)
 
