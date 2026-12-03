@@ -19,7 +19,7 @@
 - Sentence case for headings
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, endpoints, and parameters
-- Base URL in examples is always `https://api.focusalpha.ai`; auth header is `Authorization: Bearer $FOCUSALPHA_API_KEY`
+- Base URL in examples is always `https://api.focusalpha.ai/v1` (every path starts with `/v1`); auth header is `Authorization: Bearer $FOCUSALPHA_API_KEY`
 - Endpoint sections are H2 headings in the form `## GET /v1/...`
 
 ## Content boundaries
@@ -27,7 +27,7 @@
 - Document only customer-facing, API-key-authenticated endpoints
 - Never document or mention: internal or administrative endpoints or headers of any kind, dashboard-session endpoints, environment variables, feature flags, deployment infrastructure, or backend source file paths
 - No dollar pricing in docs — link to https://app.focusalpha.ai/settings instead
-- Never include real API keys, customer IDs, or emails other than support@focusalpha.ai
+- Never include real API keys, customer IDs, or emails other than jennifer@focusalpha.ai
 
 ## Agent-friendliness (keep these in sync on every page change)
 
