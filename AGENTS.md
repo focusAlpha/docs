@@ -19,7 +19,7 @@
 - Sentence case for headings
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, endpoints, and parameters
-- Base URL in examples is always `https://api.focusalpha.ai`; auth header is `Authorization: Bearer $FOCUSALPHA_API_KEY`
+- Base URL in examples is always `https://api.focusalpha.ai/v1` (every path starts with `/v1`); auth header is `Authorization: Bearer $FOCUSALPHA_API_KEY`
 - Endpoint sections are H2 headings in the form `## GET /v1/...`
 
 ## Content boundaries

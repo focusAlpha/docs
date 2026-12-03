@@ -5,10 +5,10 @@ description: "Institutional-grade fundamental, ownership, and event data for glo
 
 The FocusAlpha Data API gives you programmatic access to the data layer behind FocusAlpha: SEC filings and financial statements, earnings call transcripts, a global company registry spanning about 25,000 companies across 82 countries, 13F and insider ownership, the Form ADV adviser directory, ETF holdings and NAV, corporate events and news signals, and native coverage of Taiwan, Korea, Japan and foreign private issuers.
 
-Everything is served as JSON over HTTPS from a single base URL:
+Everything is served as JSON over HTTPS from a single base URL; every example in these docs starts with it:
 
 ```text
-https://api.focusalpha.ai
+https://api.focusalpha.ai/v1
 ```
 
 Requests are authenticated with an API key and metered in credits — one credit per data call, two on the heavier datasets (search, screening, retrieval, full documents, 13F, ETFs, news), with company lookups, calendars and vocabulary endpoints free. See [Plans & credits](/concepts/plans-credits) for how metering works.
@@ -88,5 +88,5 @@ Coverage windows and refresh cadence vary by dataset — [Coverage & freshness](
 - **One identifier to rule them all.** Company-scoped routes accept a ticker, CIK, ISIN, or a canonical `cmp_…` id interchangeably. Details in [Company identifiers](/concepts/company-identifiers).
 
 <Tip>
-  Questions or coverage requests? Reach us at [jennifer@focusalpha.ai](mailto:jennifer@focusalpha.ai).
+  Questions or coverage requests? Reach us at [support@focusalpha.ai](mailto:support@focusalpha.ai).
 </Tip>
