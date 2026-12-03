@@ -56,6 +56,8 @@ Several datasets sound alike but answer different questions. Use this table befo
 | `get_company_facts` | Basic issuer facts as filed | **ticker or cik** | `GET /v1/company/facts` | [Company facts](/financials/company-facts) |
 | `get_filings` | The SEC filing index for a company | **ticker or cik**, `filing_type`, `filed_at_gte` | `GET /v1/filings` | [SEC filings index](/filings/index) |
 | `get_filing_items` | One 10-K, 10-Q or 8-K split into its items, with text | **`ticker`**, **`filing_type`**, **`year`**, `quarter`, `accession_number`, `item`, `include_exhibits` | `GET /v1/filings/items` | [SEC filing items](/filings/items) |
+| `get_corporate_actions` | A company's acquisitions, divestitures, spin-offs, resegmentations and restatements from its filings: check before computing growth across years | **ticker or cik**, `action_type`, `completed_gte`, `completed_lte` | `GET /v1/financials/corporate-actions` | `list_datasets` (`dataset: "sec-financial-statements"`) |
+| `get_ipo_filings` | US IPO pipeline from SEC registration statements: who filed, the price range, whether and at what price it priced | `company`, `kind`, `status`, `date_gte`, `date_lte` | `GET /v1/ipo-filings` | `list_datasets` (`dataset: "ipo-filings"`) |
 
 ## Earnings, guidance and expectations
 
@@ -66,6 +68,7 @@ Several datasets sound alike but answer different questions. Use this table befo
 | `get_8k_earnings_results` | Every figure an earnings release printed, including non-GAAP and KPIs | **`company`**, `metric_key`, `period`, `year`, `quarter` | `GET /v1/companies/{id}/earnings-results` | [Reported earnings figures](/events/earnings-results) |
 | `get_8k_company_measures` | The company's own consolidated figures from the release, one row per measure | **`company`**, `metric_key`, `period`, `year`, `quarter` | `GET /v1/companies/{id}/8k-company-measures` | [Company measures](/events/8k-company-measures) |
 | `get_8k_segments` | Segment, product and geography breakouts printed in the release | **`company`**, `metric_key`, `period`, `year`, `quarter` | `GET /v1/companies/{id}/8k-segments` | [Release segments](/events/8k-segments) |
+| `get_8k_operating_metrics` | Every operating metric and KPI an earnings release printed, with the table and row it came from; call with just the company first for the release's table of contents | **`company`**, `q`, `metric_key`, `segment`, `period` | `GET /v1/companies/{id}/8k-operating-metrics` | [Operating metrics](/events/8k-operating-metrics) |
 | `get_consensus` | Analyst estimates, actual vs estimate, price targets and ratings | **`company`**, `view`, `period`, `symbol`, `as_of` | `GET /v1/companies/{id}/consensus` | [Analyst consensus](/events/consensus) |
 | `get_prediction_markets_consensus` | The EPS bar prediction markets set, and whether the company cleared it | **`company`**, `basis`, `date_gte`, `date_lte` | `GET /v1/companies/{id}/earnings-markets` | [Earnings consensus](/events/earnings-consensus) |
 | `get_prediction_markets_quote` | Current prediction-market prices on a company's results, KPIs and call topics | **`company`**, `category`, `status` | `GET /v1/companies/{id}/prediction-markets` | [Prediction markets](/events/prediction-markets) |
@@ -170,5 +173,28 @@ Several datasets sound alike but answer different questions. Use this table befo
 | `get_china_financials` | Mainland China quarterly statements | **`company`**, `statement`, `source`, `year`, `period_end` | `GET /v1/companies/{id}/cn/financials` | [China financials](/international/china-financials) |
 | `get_mainland_china_disclosure` | Mainland China announcements | **`company`**, `date_gte`, `date_lte`, `announcement_type` | `GET /v1/companies/{id}/cn/disclosures` | [China disclosures](/international/china-disclosures) |
 | `get_china_report_timing` | When a mainland periodic report was first made public | **`company`**, `year` | `GET /v1/companies/{id}/cn/report-timing` | [China report timing](/international/china-report-timing) |
+| `get_korea_presentation_deck` | Slides a Korean-listed company posted on its IR site | **`company`**, `subtype`, `call_type`, `q`, `include_text` | `GET /v1/companies/{id}/kr/ir-presentation-decks` | `list_datasets` (`dataset: "asia-ir-decks"`) |
+| `get_china_hk_presentation_deck` | Slides a Hong Kong or mainland-China listed company posted on its IR site | **`company`**, `subtype`, `call_type`, `q`, `include_text` | `GET /v1/companies/{id}/cn-hk/ir-presentation-decks` | `list_datasets` (`dataset: "asia-ir-decks"`) |
 | `get_adr_20f_data` | Form 20-F profile, segments, ownership and XBRL facts (`section`) | **`company`**, **`section`**, `fiscal_year`, `tag`, `period_end` | `GET /v1/companies/{id}/20f/{section}` | [Form 20-F](/international/form-20f) |
 | `get_adr_20f_notes` | Form 20-F notes to the accounts, index first then full text | **`company`**, `title_contains`, `note_tag`, `accession`, `include_text` | `GET /v1/companies/{id}/20f/notes` | [Form 20-F](/international/form-20f) |
+
+## Credit, risk and capital structure
+
+| Tool | Answers | Key arguments | REST endpoint | Docs |
+| --- | --- | --- | --- | --- |
+| `get_capital_structure` | A company's debt, loans, facilities, preferred and common stock, instrument by instrument, with issuers, guarantors and maturities | **`company`**, `view`, `as_of`, `category`, `status` | `GET /v1/companies/{id}/capital-structure` | `list_datasets` (`dataset: "capital-structure"`) |
+| `get_cds_spreads` | A company's 5-year CDS spread, day by day | **`company`**, `from`, `to` | `GET /v1/companies/{id}/cds-spreads` | `list_datasets` (`dataset: "cds-spreads"`) |
+| `get_bond_prices` | Where a company's bonds trade: price, yield, G-spread | **`company` or `cusip`**, `from`, `to`, `as_of` | `GET /v1/companies/{id}/bond-prices` | `list_datasets` (`dataset: "bond-prices-and-basis"`) |
+| `get_credit_basis` | The 5-year CDS against the company's bonds at 5 years (the CDS-bond basis) | **`company`**, `from`, `to`, `as_of` | `GET /v1/companies/{id}/credit-basis` | `list_datasets` (`dataset: "bond-prices-and-basis"`) |
+| `get_risk_stats` | Beta and correlation to the home market, sector and industry ETF, plus volatility, alpha and factor loadings; or a portfolio's | **`company` or `tickers`**, `window` | `GET /v1/companies/{id}/risk`, `GET /v1/risk` | `list_datasets` (`dataset: "risk-stats"`) |
+
+## Courts, healthcare and memory prices
+
+| Tool | Answers | Key arguments | REST endpoint | Docs |
+| --- | --- | --- | --- | --- |
+| `get_court_cases` | US federal court cases that name a company as a party, or court opinions (`kind`) | **`company`**, `kind`, `date_gte`, `date_lte`, `indexed_since` | `GET /v1/companies/{id}/court-cases` | `list_datasets` (`dataset: "court-cases"`) |
+| `get_court_docket_filings` | The filings on one court docket | **`docket_id`**, `date_gte`, `date_lte`, `indexed_since` | `GET /v1/court-cases/dockets/{docket_id}/filings` | `list_datasets` (`dataset: "court-cases"`) |
+| `get_medicare_part_d` | What Medicare Part D spent, per drug, manufacturer, prescriber or state | `view`, `drug`, `manufacturer`, `state`, `year` | `GET /v1/healthcare/medicare-part-d` | `list_datasets` (`dataset: "us-healthcare"`) |
+| `get_federal_awards` | US federal contracts and grants, by company, agency or keyword | `view`, `recipient`, `agency`, `keyword`, `start_date`, `end_date` | `GET /v1/healthcare/federal-awards` | `list_datasets` (`dataset: "us-healthcare"`) |
+| `get_us_healthcare_monitor` | What changed since a date for a list of US healthcare companies, across Part D and federal awards | `companies`, `since` | `GET /v1/healthcare/monitor` | `list_datasets` (`dataset: "us-healthcare"`) |
+| `get_memory_prices` | DRAM and NAND chip, module and SSD prices, spot and contract, and how they moved | `company`, `category`, `series`, `headline`, `history`, `date_gte`, `date_lte` | `GET /v1/memory-prices` | `list_datasets` (`dataset: "memory-prices"`) |

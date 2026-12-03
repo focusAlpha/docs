@@ -32,7 +32,7 @@
 ## Agent-friendliness (keep these in sync on every page change)
 
 - Every dataset page names its MCP tool twice: in frontmatter `keywords` (e.g. `keywords: ["get_guidance"]`) and in the Plan/Credits box (`· **MCP tool:** \`get_guidance\``)
-- A new tool gets a row in `mcp-tools.mdx` (tool, what it answers, key arguments, REST endpoint, docs page); a dataset that sounds like another one also gets a row in its "Pick the right tool" table
+- A new tool gets a row in `mcp-tools.mdx` (tool, what it answers, key arguments, REST endpoint, docs page); `python3 scripts/check_mcp_tools.py` lists any tool the server has that the reference lacks; a dataset that sounds like another one also gets a row in its "Pick the right tool" table
 - `description` says in plain words what question the page answers — it is the line agents read in `llms.txt`
 - After adding, renaming or retitling a page, run `python3 scripts/build_llms_txt.py` and commit the regenerated `llms.txt`
 - No exact coverage counts (companies, filers, rows, articles, categories) and no "measured on <date>" stamps — they drift. Rounded figures ("about 17,000 listings") are fine
