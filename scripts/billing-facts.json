@@ -1,0 +1,114 @@
+{
+  "$comment": "What billing charges and grants today. `pricing` is the body of the data API GET /v1/billing/pricing (focusalpha-backend src/billing/pricing-catalog.ts, the table the app reads and Checkout charges from). The rest is what that table does not carry yet, copied from the code that enforces it. Refresh with the backend table; `npm run check:pricing` fails when `pricing` and the live table differ.",
+  "sources": {
+    "pricing": "focusalpha-backend src/billing/pricing-catalog.ts (main 82e01e9d)",
+    "freePlan": "focusalpha-backend src/billing/credit-plans.ts: free",
+    "requestsPerMinute": "focusalpha-backend src/auth/plan-limits.ts",
+    "dataCall": "focusalpha-backend src/billing/credit-costs.ts DEFAULT_CREDIT_COSTS",
+    "appActions": "focusalpha-chat server/src/config.ts defaults (main a530af63): CHAT_QUESTION_CREDITS, MODEL_TURN_CREDITS, MODEL_UPDATE_CREDITS, MODEL_BUILD_CREDITS, RESEARCH_SETUP_CREDITS, SCREEN_RUN_CREDITS, RISK_REVIEW_CREDITS"
+  },
+  "pricing": {
+    "version": "2026-11",
+    "currency": "usd",
+    "plans": [
+      {
+        "plan": "explore",
+        "name": "Explorer",
+        "monthlyCredits": 400,
+        "includedModels": 1,
+        "apiAccess": true,
+        "rolloverMonths": 0,
+        "purchase": "checkout",
+        "perSeat": false,
+        "prices": {
+          "annual": {
+            "amountMinor": 22800,
+            "perMonthMinor": 1900
+          },
+          "monthly": {
+            "amountMinor": 2900,
+            "perMonthMinor": 2900
+          }
+        }
+      },
+      {
+        "plan": "pro",
+        "name": "Pro",
+        "monthlyCredits": 5000,
+        "includedModels": 5,
+        "apiAccess": true,
+        "rolloverMonths": 3,
+        "purchase": "checkout",
+        "perSeat": false,
+        "prices": {
+          "annual": {
+            "amountMinor": 118800,
+            "perMonthMinor": 9900
+          },
+          "monthly": {
+            "amountMinor": 14900,
+            "perMonthMinor": 14900
+          }
+        }
+      },
+      {
+        "plan": "enterprise",
+        "name": "Fund",
+        "monthlyCredits": null,
+        "includedModels": 0,
+        "apiAccess": true,
+        "rolloverMonths": 0,
+        "purchase": "sales",
+        "perSeat": true,
+        "prices": {
+          "annual": {
+            "amountMinor": 300000,
+            "perMonthMinor": 25000
+          },
+          "monthly": null
+        }
+      }
+    ],
+    "actions": {
+      "read": 0,
+      "question": 1,
+      "modelUpdate": 25,
+      "modelBuild": 250
+    },
+    "topup": {
+      "packs": [
+        {
+          "id": "credits_1000",
+          "credits": 1000,
+          "amountMinor": 2000,
+          "currency": "usd"
+        }
+      ],
+      "validMonths": 12
+    }
+  },
+  "freePlan": {
+    "credits": 500,
+    "renews": false
+  },
+  "requestsPerMinute": {
+    "free": 20,
+    "explore": 60,
+    "pro": 120,
+    "enterprise": 600
+  },
+  "dataCall": {
+    "lookup": 0,
+    "standard": 1,
+    "heavy": 2
+  },
+  "appActions": {
+    "question": 1,
+    "modelQuestion": 5,
+    "modelUpdate": 25,
+    "modelBuild": 250,
+    "researchFirstRead": 5,
+    "screenerAsk": 50,
+    "riskReview": 50
+  }
+}
