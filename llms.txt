@@ -42,7 +42,7 @@ Every page below is also available as Markdown at the linked `.md` URL; `https:/
 ## Screening tools
 
 - [Screening](https://docs.focusalpha.ai/screening/overview.md): FocusAlpha's three screeners — companies, ETFs and investment advisers — and the conventions all three share: free facets, exact vocabularies, and unranked rows.
-- [Company Screening](https://docs.focusalpha.ai/companies/screening.md): Find companies by what is true of them — size, valuation, momentum, profitability, guidance changes, corporate events, positioning, products and peer relationships — across roughly 25,000 listed companies in 82 countries. MCP: `screen_companies`.
+- [Company Screening](https://docs.focusalpha.ai/companies/screening.md): Find companies by what is true of them (size, valuation, momentum, profitability, guidance changes, corporate events, positioning, products and peer relationships) across 31,000+ listed companies in 70+ countries. MCP: `screen_companies`.
 - [Screen Companies by Fundamentals](https://docs.focusalpha.ai/screening/companies/by-fundamentals.md): Filter companies by market cap in USD, valuation multiples, margins, leverage, growth and price momentum — with the unit rules and null conventions that make the numbers safe to rank on.
 - [Screen Companies by Guidance](https://docs.focusalpha.ai/screening/companies/by-guidance.md): Find companies that raised or cut guidance — with the crucial distinction between the direction of the number (raises/cuts) and the direction of the news (better/worse), and per-tag date filters.
 - [Screen Companies by Events](https://docs.focusalpha.ai/screening/companies/by-events.md): Find companies by corporate events across SEC 8-K, Japan TDnet, Korea DART, HKEX and the news layer, each with its own vocabulary, plus the rollup_family filter that spans all markets.
@@ -77,7 +77,7 @@ Every page below is also available as Markdown at the linked `.md` URL; `https:/
 
 ## Company essentials
 
-- [Company Registry](https://docs.focusalpha.ai/companies/registry.md): The canonical global company record: about 25,000 listed companies across 82 countries, resolvable from ticker, CIK, ISIN, Taiwan code or Korean DART code. MCP: `search_companies`, `get_company`.
+- [Company Registry](https://docs.focusalpha.ai/companies/registry.md): The canonical global company record: 31,000+ listed companies across 70+ countries, resolvable from ticker, CIK, ISIN, Taiwan code or Korean DART code. MCP: `search_companies`, `get_company`.
 - [Company Identifiers](https://docs.focusalpha.ai/companies/identifiers.md): Every identifier a company is known by — CIK, ticker, ISIN, Korean DART code and more — each tagged with its type. MCP: `get_company`.
 - [Company Listings](https://docs.focusalpha.ai/companies/listings.md): Each symbol a company has traded under, with the exchange and the dates the symbol was valid for. MCP: `get_company`.
 - [Corporate Events](https://docs.focusalpha.ai/companies/corporate-events.md): Registry-level corporate actions for a company: stock splits, mergers and ticker changes. MCP: `get_company`.
