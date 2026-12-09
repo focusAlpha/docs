@@ -4,36 +4,40 @@ description: "How FocusAlpha plans, credit metering, and rate limits work."
 ---
 
 Every FocusAlpha API key belongs to a plan. Every dataset except [private companies](/companies/private-companies)
-(Fund only) is available on every plan, including Free — your plan determines how many credits you have to spend and how fast
+(Fund only) is available on every plan, including Free: your plan determines how many credits you have to spend and how fast
 you can call the API. This page explains both.
 
 ## Plans
 
 | | Free trial | Explorer | Pro | Fund |
 |---|---|---|---|---|
+| Price | Free, no card | $29 a month, or $19 a month billed yearly ($228) | $149 a month, or $99 a month billed yearly ($1,188) | Per user, set up by our team |
 | Credits | 500, one-time | 400 per month | 5,000 per month | Unlimited, fair use |
-| Credit renewal | Never — a trial grant | Monthly | Monthly | Not applicable |
+| Credit renewal | Never: a trial grant | Monthly | Monthly, unused credits roll over for 3 months | Not applicable |
+| API access | Yes | Yes | Yes | Yes |
 | Rate limit | 20 requests/min | 60 requests/min | 120 requests/min | 600 requests/min |
 | Max `top_k` on `/v1/retrieve` | 10 | 20 | 25 | 50 |
-| How to get it | Sign up at [app.focusalpha.ai](https://app.focusalpha.ai) | Self-serve in [settings](https://app.focusalpha.ai/settings) | Self-serve upgrade in [settings](https://app.focusalpha.ai/settings) | Set up by our team — [talk to sales](https://focusalpha.ai/contact) |
+| How to get it | Sign up at [app.focusalpha.ai](https://app.focusalpha.ai) | Self-serve in [settings](https://app.focusalpha.ai/settings) | Self-serve upgrade in [settings](https://app.focusalpha.ai/settings) | Set up by our team: [talk to sales](https://focusalpha.ai/contact) |
 
-The Free plan's 500 credits never expire, but they also never renew — they are a trial
+The Free plan's 500 credits never expire, but they also never renew: they are a trial
 allowance for evaluating the API. Explorer and Pro balances reset to their full
-grant at the start of each billing period; unused credits do not roll over. Fund is
-unlimited under fair use.
+grant at the start of each billing period. Explorer's unused credits do not roll over;
+Pro's unused monthly credits stay spendable for 3 months after the month they were
+granted for. Fund is unlimited under fair use.
 
-For current pricing, see your [account settings](https://app.focusalpha.ai/settings).
+The same prices are on the [pricing page](https://focusalpha.ai/pricing) and in your
+[account settings](https://app.focusalpha.ai/settings).
 
 ## How credits are metered
 
-Every metered request costs a fixed number of credits for its dataset — never a
+Every metered request costs a fixed number of credits for its dataset, never a
 function of how many rows it returns. There are three tiers:
 
 | Credits per call | Datasets |
 |---|---|
 | **0** | Company registry (`GET /v1/companies`, profile, identifiers, listings, corporate events), company calendar (`GET /v1/calendar`), and every discovery / vocabulary endpoint listed below |
 | **2** | Semantic retrieval (`POST /v1/retrieve`), full documents (`/v1/documents`), the company, ETF and adviser screeners, 13F institutional holdings, ETF data (`/v1/etfs`), and news |
-| **1** | Everything else — financials, filings, events, guidance, transcripts, insider trades, market data, regional filings, macro, and the rest |
+| **1** | Everything else: financials, filings, events, guidance, transcripts, insider trades, market data, regional filings, macro, and the rest |
 
 Each dataset page states its price in the header line. The same prices apply whether a
 call comes from your API key, an MCP client, or the FocusAlpha app: the app's chat
@@ -41,12 +45,29 @@ assistant bills every data lookup it makes on your behalf to the same balance at
 same per-call price.
 
 The credit is charged when your request is accepted, before the handler runs. If the
-request then fails — a validation error, a missing resource, a server fault — the charge
+request then fails (a validation error, a missing resource, a server fault), the charge
 is **automatically refunded**. You only pay for calls that return answers.
 
 One endpoint goes further: `GET /v1/filings/items` also refunds a successful response
 that carries no items (for example, a filing that could not be parsed into items). An
 answer-less 200 there costs nothing.
+
+## Credits in the FocusAlpha app
+
+The app spends the same balance. Its agents charge a fixed price for each task, and the
+data lookups an agent makes for you are billed per call at the prices above, unless the
+row says they are included:
+
+| Action in the app | Credits |
+|---|---|
+| A question in the portal chat | 1, plus its data lookups |
+| A question on a model | 5, plus its data lookups |
+| A model update (add a quarter, rebuild) | 25, plus its data lookups |
+| A new model | 250, plus its data lookups |
+| The first research read on a company | 5, plus its data lookups |
+| A Screener Ask run | 50, lookups included |
+| A Risk agent (Sentinel) review | 50, paid by the first person to run it on a company, then shared |
+| Reading Research, Monitor, Home and alerts | 0 |
 
 ## Free endpoints
 
@@ -71,13 +92,13 @@ is available before spending anything:
 
 Two account endpoints are also free to call:
 
-- `GET /v1/usage` — your request totals for a period, broken down by key
-- `GET /v1/_status` — per-dataset coverage and freshness (see [Coverage and freshness](/concepts/coverage))
+- `GET /v1/usage`: your request totals for a period, broken down by key
+- `GET /v1/_status`: per-dataset coverage and freshness (see [Coverage and freshness](/concepts/coverage))
 
 ## Dataset access
 
-Every dataset — including screening, ETF data, live news and events, guidance, regional
-filings and the WebSocket event streams — is open to every plan. The one exception is
+Every dataset, including screening, ETF data, live news and events, presentations, company
+IR disclosures, guidance, regional filings and the WebSocket event streams, is open to every plan. The one exception is
 [private companies](/companies/private-companies), which is Fund only: on every other plan it
 returns `402` before any credit is spent. Otherwise credits and rate limits
 are the only difference between plans, so the Free plan's 500 credits are a way to try

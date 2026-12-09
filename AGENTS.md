@@ -35,5 +35,6 @@
 - A new tool gets a row in `mcp-tools.mdx` (tool, what it answers, key arguments, REST endpoint, docs page); `python3 scripts/check_mcp_tools.py` lists any tool the server has that the reference lacks; a dataset that sounds like another one also gets a row in its "Pick the right tool" table
 - `description` says in plain words what question the page answers — it is the line agents read in `llms.txt`
 - After adding, renaming or retitling a page, run `python3 scripts/build_llms_txt.py` and commit the regenerated `llms.txt`
+- Plan prices, credits, credit costs and rate limits are billing's numbers: they come from `scripts/billing-facts.json` (the same file as the website's `src/data/billing-facts.json`; its `pricing` block is the API's GET /v1/billing/pricing). After changing one, or when billing changes, run `python3 scripts/check_pricing.py` (add `--live` to compare the file with the live table)
 - No exact coverage counts (companies, filers, rows, articles, categories) and no "measured on <date>" stamps — they drift. Rounded figures ("about 17,000 listings") are fine
 - Claims about data quality and source links must match `concepts/data-quality.mdx`; China and Taiwan statement rows carry no document link yet
